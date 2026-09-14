@@ -263,10 +263,10 @@ var ITC_ARRIVALS_ALT = [
   "18:05","18:35"
 ];
 
-/* Alternate-schedule days: 9/5-9/7 & 9/11-9/13 2026 (add 9/19-9/21 week-of). */
+/* Alternate-schedule days: 9/5-9/7, 9/11-9/13 & 9/19-9/21 2026. */
 function isAlternate(now) {
   var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-  return y === 2026 && m === 8 && ((d >= 5 && d <= 7) || (d >= 11 && d <= 13));
+  return y === 2026 && m === 8 && ((d >= 5 && d <= 7) || (d >= 11 && d <= 13) || (d >= 19 && d <= 21));
 }
 
 /* Scheduled ITC arrivals for the given day.

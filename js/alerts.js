@@ -1,6 +1,6 @@
 const ALERT = {
   active: true,
-  text: 'Rosh Hashanah Break (9/11-9/13): OCCT is running an Alternate reduced schedule on all routes. Regular weekday and weekend service resumes Monday, 9/14. Late Nite service will not operate.',
+  text: 'Yom Kippur Break (9/19-9/21): OCCT is running an Alternate reduced schedule on all routes. Regular weekday and weekend service resumes Tuesday, 9/22. Late Nite service will not operate.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
 
