@@ -12,7 +12,7 @@
 
 <style>
 /* ── ITC single-route arrivals board (IU: ITC–UClub) ──
-   This board lists when the IU Shuttle arrives at the ITC. It reuses the shared
+   This board lists when the IU arrives at the ITC. It reuses the shared
    chrome (time bar, alert ticker, disclaimer) from css/departures.css and adds
    the components below for the single-route hero + arrivals grid. */
 .panels.itc-single { grid-template-columns: 1fr; }
@@ -142,7 +142,7 @@
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
     </svg>
-    <span>The ITC&ndash;UClub Shuttle runs on weekdays only. No service today.</span>
+    <span>The ITC&ndash;UClub runs on weekdays only. No service today.</span>
   </div>
 </div>
 
@@ -152,21 +152,21 @@
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z"/>
     </svg>
-    <span>Alternate Schedule in effect: the ITC&ndash;Campus Shuttle (ICS) serves the ITC in place of the IU Shuttle.</span>
+    <span>Alternate Schedule in effect: the ITC&ndash;Campus Shuttle (ICS) serves the ITC in place of the IU route.</span>
   </div>
 </div>
 
 <!-- ARRIVALS BOARD: single route (IU at the ITC) -->
 <div class="panels itc-single">
   <div class="panel">
-    <div class="panel-label" id="panelLabel">IU &middot; ITC&ndash;UClub Shuttle: Arrivals at the Innovative Technologies Complex</div>
+    <div class="panel-label" id="panelLabel">IU &middot; ITC&ndash;UClub: Arrivals at the Innovative Technologies Complex</div>
     <div class="itc-body">
 
       <!-- Route identity + next arrival -->
       <div class="itc-hero">
         <span class="badge dark" id="heroBadge" style="background:#CF9FFF;">IU</span>
         <div class="itc-hero-mid">
-          <div class="itc-route-name" id="heroName">ITC&ndash;UClub Shuttle</div>
+          <div class="itc-route-name" id="heroName">ITC&ndash;UClub</div>
           <div class="itc-dir" id="heroDir">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             <span id="heroDirText">Arriving at the ITC toward UClub, Meadows &amp; Hayes &rarr; University Union</span>
@@ -218,7 +218,7 @@
 /* =====================================================================
  * ITC ARRIVALS BOARD  (Fall 2026)
  *
- * The IU (ITC-UClub) Shuttle arrives at the ITC, WEEKDAYS ONLY. Times are
+ * The IU (ITC-UClub) arrives at the ITC, WEEKDAYS ONLY. Times are
  * the "ITC" column of the IU schedule (routes/iu.html).
  * ===================================================================== */
 
@@ -256,7 +256,7 @@ function fmtClock(d) {
 function numSort(a, b) { return a - b; }
 
 /* ICS (ITC-Campus Shuttle) arrivals at the ITC -- alternate-schedule days.
- * On alternate days the IU Shuttle does not run; ICS serves the ITC. */
+ * On alternate days the IU does not run; ICS serves the ITC. */
 var ITC_ARRIVALS_ALT = [
   "08:05","08:35","09:05","09:35","10:05","10:35","11:05","11:35","12:05","12:35",
   "13:05","13:35","14:05","14:35","15:05","15:35","16:05","16:35","17:05","17:35",
@@ -294,9 +294,9 @@ function setIdentity(mode) {
   }
   badge.textContent = 'IU';
   badge.style.background = '#CF9FFF';
-  name.innerHTML = 'ITC&ndash;UClub Shuttle';
+  name.innerHTML = 'ITC&ndash;UClub';
   dir.innerHTML  = 'Arriving at the ITC toward UClub, Meadows &amp; Hayes &rarr; University Union';
-  label.innerHTML = 'IU &middot; ITC&ndash;UClub Shuttle: Arrivals at the Innovative Technologies Complex';
+  label.innerHTML = 'IU &middot; ITC&ndash;UClub: Arrivals at the Innovative Technologies Complex';
 }
 
 /* Next arrival with a 1-min grace window (matches the other boards). */
@@ -338,7 +338,7 @@ function render() {
     empty.style.display  = 'flex';
     document.getElementById('emptyTitle').textContent = 'No weekend service';
     document.getElementById('emptySub').innerHTML =
-      'The ITC&ndash;UClub (IU) Shuttle runs on weekdays only. Please check back on the next weekday.';
+      'The ITC&ndash;UClub (IU) runs on weekdays only. Please check back on the next weekday.';
     return;
   }
 

@@ -1,7 +1,7 @@
 const ALERT = {
-  active: false,
-  text: 'Yom Kippur Break (9/19-9/21): OCCT is running an Alternate reduced schedule on all routes. Regular weekday and weekend service resumes Tuesday, 9/22. Late Nite service will not operate.',
-  link: { href: 'routeschedule.html', label: 'View schedules' }
+  active: true,
+  text: 'Construction on Floral Avenue may be affecting Westside routes &bull; Read our message on ETA Transit arrival times:',
+  link: { href: 'news.html', label: 'Read more' }
 };
 
 (function () {

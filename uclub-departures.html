@@ -147,21 +147,21 @@
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z"/>
     </svg>
-    <span>Alternate Schedule in effect: only the UClub (UC) Shuttle serves UClub.</span>
+    <span>Alternate Schedule in effect: only the UClub (UC) serves UClub.</span>
   </div>
 </div>
 
 <!-- ARRIVALS BOARD: combined UClub arrivals (IU + UC) -->
 <div class="panels uc-single">
   <div class="panel">
-    <div class="panel-label" id="panelLabel">Arrivals at UClub &middot; ITC&ndash;UClub (IU) &amp; UClub (UC) Shuttles</div>
+    <div class="panel-label" id="panelLabel">Arrivals at UClub &middot; ITC&ndash;UClub (IU) &amp; UClub (UC)</div>
     <div class="uc-wrap">
 
       <!-- Next arrival hero (identity follows whichever shuttle is next) -->
       <div class="uc-hero">
         <span class="badge dark" id="heroBadge" style="background:#CF9FFF;">IU</span>
         <div class="uc-hero-mid">
-          <div class="uc-route-name" id="heroName">ITC&ndash;UClub Shuttle</div>
+          <div class="uc-route-name" id="heroName">ITC&ndash;UClub</div>
           <div class="uc-dir" id="heroDir">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             <span id="heroDirText">Arriving at UClub</span>
@@ -178,7 +178,7 @@
         <div class="uc-upcoming-label">
           <span>Upcoming Arrivals at UClub</span>
           <span class="uc-legend"><span class="uc-chip-badge dark" style="background:#CF9FFF;">IU</span> ITC&ndash;UClub</span>
-          <span class="uc-legend"><span class="uc-chip-badge" style="background:#BF40BF;">UC</span> UClub Shuttle</span>
+          <span class="uc-legend"><span class="uc-chip-badge" style="background:#BF40BF;">UC</span> UClub</span>
         </div>
         <div class="uc-times" id="timesGrid"></div>
       </div>
@@ -219,8 +219,8 @@
  *
  * Merges the two shuttles that serve the UClub / University Plaza stop into
  * one chronological feed, so the hero always shows whichever arrives next:
- *   IU  ITC-UClub Shuttle  (weekday only)  -> "UClub" column, routes/iu.html
- *   UC  UClub Shuttle       (weekday + weekend) -> "UClub" column
+ *   IU  ITC-UClub  (weekday only)  -> "UClub" column, routes/iu.html
+ *   UC  UClub       (weekday + weekend) -> "UClub" column
  * ===================================================================== */
 
 /* IU arrivals at UClub, weekday only (24h "HH:MM"). */
@@ -238,9 +238,9 @@ var UC_UCLUB = {
 };
 
 var ROUTE_META = {
-  IU: { name: 'ITC&ndash;UClub Shuttle', color: '#CF9FFF', dark: true,
+  IU: { name: 'ITC&ndash;UClub', color: '#CF9FFF', dark: true,
         dir: 'Arriving at UClub from the ITC, continuing to Meadows &amp; Hayes &rarr; University Union' },
-  UC: { name: 'UClub Shuttle', color: '#BF40BF', dark: false,
+  UC: { name: 'UClub', color: '#BF40BF', dark: false,
         dir: 'Arriving at UClub from the Mohawk Stop, continuing to Washington &amp; Lehigh &rarr; campus' }
 };
 
