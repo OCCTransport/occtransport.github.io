@@ -1,5 +1,5 @@
 const ALERT = {
-  active: true,
+  active: false,
   text: 'Fall Break: ITC-Campus Shuttle (ICS) service only, Mon 10/12 to Fri 10/16. No service 10/10, 10/11, 10/17 &amp; 10/18. Regular service resumes Monday, 10/19.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
