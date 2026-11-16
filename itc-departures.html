@@ -269,26 +269,26 @@ function isAlternate(now) {
   return y === 2026 && m === 8 && ((d >= 5 && d <= 7) || (d >= 11 && d <= 13) || (d >= 19 && d <= 21));
 }
 
-/* ICS arrivals at the ITC during Fall Break (ends earlier than alternate days). */
+/* ICS arrivals at the ITC during the break, 8 AM-5:30 PM every 30 min. */
 var FB_ICS_ARR = [
   "08:05","08:35","09:05","09:35","10:05","10:35","11:05","11:35","12:05","12:35",
   "13:05","13:35","14:05","14:35","15:05","15:35","16:05","16:35","17:05","17:35"
 ];
 
-/* Fall Break 2026: ICS-only Mon 10/12-Fri 10/16; no service 10/10,10/11,10/17,10/18. */
-function fallBreakState(now) {
+/* Thanksgiving Break 2026: ICS-only Wed 11/25; no service Thu 11/26-Sun 11/29. */
+function breakState(now) {
   var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-  if (y !== 2026 || m !== 9) return '';
-  if (d >= 12 && d <= 16) return 'ics';
-  if (d === 10 || d === 11 || d === 17 || d === 18) return 'closed';
+  if (y !== 2026 || m !== 10) return '';
+  if (d === 25) return 'ics';
+  if (d >= 26 && d <= 29) return 'closed';
   return '';
 }
 
 /* Scheduled ITC arrivals for the given day.
- * mode: 'iu' | 'ics' (ITC-Campus Shuttle) | 'weekend' | 'fbclosed' (Fall Break off day). */
+ * mode: 'iu' | 'ics' (ITC-Campus Shuttle) | 'weekend' | 'fbclosed' (break off day). */
 function scheduledToday(now) {
   var jsDay = now.getDay();
-  var fb = fallBreakState(now);
+  var fb = breakState(now);
   if (fb === 'ics')    return { times: FB_ICS_ARR.map(toMin).sort(numSort), mode: 'ics' };
   if (fb === 'closed') return { times: [], mode: 'fbclosed' };
   if (isAlternate(now)) return { times: ITC_ARRIVALS_ALT.map(toMin).sort(numSort), mode: 'ics' };
@@ -355,9 +355,9 @@ function render() {
     upWrap.style.display = 'none';
     empty.style.display  = 'flex';
     if (mode === 'fbclosed') {
-      document.getElementById('emptyTitle').textContent = 'No service for Fall Break';
+      document.getElementById('emptyTitle').textContent = 'No service for Thanksgiving Break';
       document.getElementById('emptySub').innerHTML =
-        'ITC&ndash;Campus Shuttle (ICS) service runs Monday, Oct 12 through Friday, Oct 16. Regular service resumes Monday, October 19. Enjoy your fall break, Bearcats!';
+        'ITC&ndash;Campus Shuttle (ICS) service runs Wednesday, November 25 from 8:00 AM to 5:30 PM. Regular service resumes Monday, November 30. Happy Thanksgiving, Bearcats!';
     } else {
       document.getElementById('emptyTitle').textContent = 'No weekend service';
       document.getElementById('emptySub').innerHTML =

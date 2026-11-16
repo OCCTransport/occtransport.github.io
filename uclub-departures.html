@@ -285,11 +285,11 @@ function isAlternate(now) {
   return y === 2026 && m === 8 && ((d >= 5 && d <= 7) || (d >= 11 && d <= 13) || (d >= 19 && d <= 21));
 }
 
-/* Fall Break 2026 (10/10-10/18): the ICS does not serve UClub, so no UClub
- * arrivals the entire break. */
-function isFallBreak(now) {
+/* Thanksgiving Break 2026 (11/25-11/29): the ICS does not serve UClub, so no
+ * UClub arrivals the entire break. */
+function isBreakNoService(now) {
   var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-  return y === 2026 && m === 9 && d >= 10 && d <= 18;
+  return y === 2026 && m === 10 && d >= 25 && d <= 29;
 }
 
 /* Merged, sorted UClub arrivals for the day. */
@@ -348,17 +348,17 @@ function render() {
   var upWrap  = document.getElementById('upcomingWrap');
   var empty   = document.getElementById('emptyState');
 
-  /* Fall Break: ICS does not serve UClub, so no arrivals the entire break. */
-  if (isFallBreak(now)) {
+  /* Thanksgiving Break: ICS does not serve UClub, so no arrivals the entire break. */
+  if (isBreakNoService(now)) {
     document.getElementById('altBar').style.display = 'none';
     nextEl.textContent = 'No Service';
     nextEl.className    = 'uc-next-time none';
     grid.innerHTML      = '';
     upWrap.style.display = 'none';
     empty.style.display  = 'flex';
-    document.getElementById('emptyTitle').textContent = 'No service for Fall Break';
+    document.getElementById('emptyTitle').textContent = 'No service for Thanksgiving Break';
     document.getElementById('emptySub').innerHTML =
-      'The ITC&ndash;Campus Shuttle (ICS) does not serve UClub. ICS service runs Monday, Oct 12 through Friday, Oct 16 from the Mohawk Stop only. Regular service resumes Monday, October 19. Enjoy your fall break, Bearcats!';
+      'The ITC&ndash;Campus Shuttle (ICS) does not serve UClub. ICS service runs Wednesday, November 25 from 8:00 AM to 5:30 PM, from the Mohawk Stop only. Regular service resumes Monday, November 30. Happy Thanksgiving, Bearcats!';
     return;
   }
 
