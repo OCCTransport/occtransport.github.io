@@ -1,5 +1,5 @@
 const ALERT = {
-  active: true,
+  active: false,
   text: 'Thanksgiving Break: ITC-Campus Shuttle (ICS) service only on Wednesday, 11/25 (8 AM to 5:30 PM). No service Thursday 11/26 through Sunday 11/29. Regular service resumes Monday, 11/30.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
