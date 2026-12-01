@@ -73,6 +73,16 @@
   </div>
 </div>
 
+<!-- DEC 5 ALTERNATE SCHEDULE BANNER (UDC Express running, no OC) -->
+<div class="no-wkn-bar" id="dec5Bar" style="display:none; background:#0a7ea4; border-bottom-color:rgba(120,200,230,0.45);">
+  <div class="mod-bar-inner">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z"/>
+    </svg>
+    <span>Alternate Schedule (Saturday 12/5): UDC Express is running. No Oakdale Commons (OC) service &ndash; use BC Transit for the Oakdale Mall, Aldi &amp; Wegmans.</span>
+  </div>
+</div>
+
 <!-- THANKSGIVING BREAK: NO SERVICE NOTICE -->
 <div id="fbNotice" style="display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4vh 6vw; color:#7a8fa6;">
   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" style="width:8vh; height:8vh; opacity:0.5; margin-bottom:1.8vh;">
@@ -482,6 +492,14 @@ function breakState(now) {
 /* ICS "Leaves Campus" (Mohawk) departures during the break, 8 AM-5:30 PM every 30 min. */
 var FB_ICS = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
 
+/* Alternate Service -- Saturday, December 5 2026. Regular Saturday schedule PLUS
+ * 14 UDC Express runs; no Oakdale Commons (OC) service. */
+function isDec5(now) {
+  return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 5;
+}
+/* UDC Express "Leaves Union" departures on 12/5. */
+var DEC5_UDC = ["10:30","11:30","12:30","13:30","14:30","15:30","15:45","16:30","16:45","17:30","17:45","18:30","19:30","20:30"];
+
 var ALT_SCHEDULES = {
   WS:  ["09:15","10:45","14:30","16:00","18:30","21:00"],
   DCL: ["08:45","11:30","13:30","15:15","17:00","19:15"],
@@ -499,6 +517,11 @@ function getDepartures(routeKey, now) {
   if (isAlternate(now)) {
     var a = ALT_SCHEDULES[routeKey];
     return a ? expand(a, jsDay) : [];
+  }
+  if (isDec5(now)) {
+    /* Regular Saturday schedule, but UDC Express runs and OC does not. */
+    if (routeKey === 'UDC') return expand(DEC5_UDC, jsDay);
+    if (routeKey === 'OC')  return [];
   }
   var base   = SCHEDULES[routeKey];
   if (!base) return [];
@@ -645,6 +668,7 @@ function refresh() {
   }
 
   /* REGULAR FALL */
+  document.getElementById('dec5Bar').style.display = isDec5(now) ? 'block' : 'none';
   ['MS','DS','VS','UC'].forEach(function(k) { show(k, true); });
   ['UDC','IU','OC'].forEach(function(k) { show(k, deps[k].length > 0); });
   show('ICS', false);

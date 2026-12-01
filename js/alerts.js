@@ -1,6 +1,6 @@
 const ALERT = {
-  active: false,
-  text: 'Thanksgiving Break: ITC-Campus Shuttle (ICS) service only on Wednesday, 11/25 (8 AM to 5:30 PM). No service Thursday 11/26 through Sunday 11/29. Regular service resumes Monday, 11/30.',
+  active: true,
+  text: 'Alternate Schedule on Saturday, December 5: UDC Express runs throughout the day. No Oakdale Commons (OC) service on 12/5.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
 
