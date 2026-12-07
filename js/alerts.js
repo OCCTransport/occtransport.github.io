@@ -1,5 +1,5 @@
 const ALERT = {
-  active: true,
+  active: false,
   text: 'Alternate Schedule on Saturday, December 5: UDC Express runs throughout the day. No Oakdale Commons (OC) service on 12/5.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
