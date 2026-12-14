@@ -69,7 +69,7 @@
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z"/>
     </svg>
-    <span>Thanksgiving Break: ITC&ndash;Campus Shuttle (ICS) service only, departing the Mohawk Stop. All other routes are not running.</span>
+    <span>Winter Session: ITC&ndash;Campus Shuttle (ICS) service only, departing the Mohawk Stop, 8:00 AM to 5:30 PM. All other routes are not running.</span>
   </div>
 </div>
 
@@ -89,8 +89,7 @@
     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
   </svg>
   <div style="font-size:4.2vh; font-weight:800; color:#fff; letter-spacing:-0.01em; line-height:1.1;">No Service Today</div>
-  <div style="font-size:2.3vh; line-height:1.55; max-width:62ch; margin-top:1.6vh;">OCC Transport is not running today for Thanksgiving Break. ITC&ndash;Campus Shuttle (ICS) service runs Wednesday, November 25 from 8:00 AM to 5:30 PM. Regular service resumes Monday, November 30.</div>
-  <div style="font-size:2.1vh; color:#f0a500; font-weight:700; margin-top:1.8vh;">Happy Thanksgiving, Bearcats!</div>
+  <div style="font-size:2.3vh; line-height:1.55; max-width:62ch; margin-top:1.6vh;">OCC Transport is not running today. Winter Session ITC&ndash;Campus Shuttle (ICS) service runs weekdays only, 8:00 AM to 5:30 PM, from the Mohawk Stop, on December 17&ndash;23 and January 2&ndash;15.</div>
 </div>
 
 <!-- DEPARTURE BOARD: two-panel layout -->
@@ -489,7 +488,18 @@ function breakState(now) {
   return '';
 }
 
-/* ICS "Leaves Campus" (Mohawk) departures during the break, 8 AM-5:30 PM every 30 min. */
+/* Winter Session 2026-27: weekday ICS-only service 12/17-12/23 and 1/2-1/15,
+ * 8 AM-5:30 PM. No other routes run. Returns 'ics', 'closed', or ''. */
+function winterState(now) {
+  var y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), wd = now.getDay();
+  var inPeriod = (y === 2026 && m === 11 && d >= 17) || (y === 2027 && m === 0 && d <= 15);
+  if (!inPeriod) return '';
+  var inRange = (y === 2026 && m === 11 && d >= 17 && d <= 23) || (y === 2027 && m === 0 && d >= 2 && d <= 15);
+  if (inRange && wd >= 1 && wd <= 5) return 'ics';
+  return 'closed';
+}
+
+/* ICS "Leaves Campus" (Mohawk) departures during break/winter, 8 AM-5:30 PM every 30 min. */
 var FB_ICS = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
 
 /* Alternate Service -- Saturday, December 5 2026. Regular Saturday schedule PLUS
@@ -629,7 +639,7 @@ function refresh() {
   var panels   = document.getElementById('panelsWrap');
   var fbNotice = document.getElementById('fbNotice');
   var fbBar    = document.getElementById('fbBar');
-  var fb       = breakState(now);
+  var fb       = breakState(now) || winterState(now);
 
   if (fb === 'closed') {
     panels.style.display   = 'none';

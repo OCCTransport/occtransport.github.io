@@ -1,6 +1,6 @@
 const ALERT = {
-  active: false,
-  text: 'Alternate Schedule on Saturday, December 5: UDC Express runs throughout the day. No Oakdale Commons (OC) service on 12/5.',
+  active: true,
+  text: 'Regular Fall service runs through Wednesday, 12/16. Weekday ITC&ndash;Campus Shuttle (ICS) service only 12/17&ndash;12/23 and 1/2&ndash;1/15, 8 a.m. to 6 p.m.',
   link: { href: 'routeschedule.html', label: 'View schedules' }
 };
 

@@ -284,11 +284,22 @@ function breakState(now) {
   return '';
 }
 
+/* Winter Session 2026-27: weekday ICS-only service (ICS serves the ITC)
+ * 12/17-12/23 and 1/2-1/15, 8 AM-5:30 PM. Returns 'ics', 'closed', or ''. */
+function winterState(now) {
+  var y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), wd = now.getDay();
+  var inPeriod = (y === 2026 && m === 11 && d >= 17) || (y === 2027 && m === 0 && d <= 15);
+  if (!inPeriod) return '';
+  var inRange = (y === 2026 && m === 11 && d >= 17 && d <= 23) || (y === 2027 && m === 0 && d >= 2 && d <= 15);
+  if (inRange && wd >= 1 && wd <= 5) return 'ics';
+  return 'closed';
+}
+
 /* Scheduled ITC arrivals for the given day.
  * mode: 'iu' | 'ics' (ITC-Campus Shuttle) | 'weekend' | 'fbclosed' (break off day). */
 function scheduledToday(now) {
   var jsDay = now.getDay();
-  var fb = breakState(now);
+  var fb = breakState(now) || winterState(now);
   if (fb === 'ics')    return { times: FB_ICS_ARR.map(toMin).sort(numSort), mode: 'ics' };
   if (fb === 'closed') return { times: [], mode: 'fbclosed' };
   if (isAlternate(now)) return { times: ITC_ARRIVALS_ALT.map(toMin).sort(numSort), mode: 'ics' };
@@ -355,9 +366,9 @@ function render() {
     upWrap.style.display = 'none';
     empty.style.display  = 'flex';
     if (mode === 'fbclosed') {
-      document.getElementById('emptyTitle').textContent = 'No service for Thanksgiving Break';
+      document.getElementById('emptyTitle').textContent = 'No service today';
       document.getElementById('emptySub').innerHTML =
-        'ITC&ndash;Campus Shuttle (ICS) service runs Wednesday, November 25 from 8:00 AM to 5:30 PM. Regular service resumes Monday, November 30. Happy Thanksgiving, Bearcats!';
+        'The ITC&ndash;Campus Shuttle (ICS) runs on weekdays only during the Winter Session, 8:00 AM to 5:30 PM, on December 17&ndash;23 and January 2&ndash;15. Please check back on the next weekday.';
     } else {
       document.getElementById('emptyTitle').textContent = 'No weekend service';
       document.getElementById('emptySub').innerHTML =

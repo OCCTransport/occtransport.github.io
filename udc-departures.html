@@ -163,8 +163,7 @@
     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
   </svg>
   <div style="font-size:4.2vh; font-weight:800; color:#fff; letter-spacing:-0.01em; line-height:1.1;">No Service Today</div>
-  <div style="font-size:2.3vh; line-height:1.55; max-width:62ch; margin-top:1.6vh;">OCC Transport is not running from the UDC during Thanksgiving Break. ITC&ndash;Campus Shuttle (ICS) service runs Wednesday, November 25 from 8:00 AM to 5:30 PM, from the Mohawk Stop only. Regular service resumes Monday, November 30.</div>
-  <div style="font-size:2.1vh; color:#f0a500; font-weight:700; margin-top:1.8vh;">Happy Thanksgiving, Bearcats!</div>
+  <div style="font-size:2.3vh; line-height:1.55; max-width:62ch; margin-top:1.6vh;">OCC Transport is not running from the UDC during the Winter Session. ITC&ndash;Campus Shuttle (ICS) service runs weekdays only, 8:00 AM to 5:30 PM, from the Mohawk Stop, on December 17&ndash;23 and January 2&ndash;15.</div>
 </div>
 
 <!-- SERVICE ALERTS -->
@@ -285,6 +284,13 @@ function isBreakNoService(now) {
   return y === 2026 && m === 10 && d >= 25 && d <= 29;
 }
 
+/* Winter Session 2026-27 (12/17-1/15): ICS runs from the Mohawk Stop only and
+ * does not serve the UDC, so no inbound service departs here. */
+function isWinterNoService(now) {
+  var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  return (y === 2026 && m === 11 && d >= 17) || (y === 2027 && m === 0 && d <= 15);
+}
+
 var ALT_SCHEDULES = {
   WS:  ["09:03","11:50","13:50","15:35","17:20","19:35"],
   DCL: ["09:40","11:10","14:55","16:25","18:55","21:25"],
@@ -394,7 +400,7 @@ function refresh() {
   /* Thanksgiving Break: no inbound service from the UDC the entire break. */
   var panels = document.getElementById('panelsWrap');
   var fbNotice = document.getElementById('fbNotice');
-  if (isBreakNoService(now)) {
+  if (isBreakNoService(now) || isWinterNoService(now)) {
     panels.style.display = 'none';
     fbNotice.style.display = 'flex';
     document.getElementById('altBar').style.display = 'none';
